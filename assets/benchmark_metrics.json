@@ -1,37 +1,37 @@
 {
-  "mode": "synthetic",
-  "n_frames": 4,
+  "mode": "paired",
+  "n_frames": 6,
   "resolution": "1920x1080",
   "results": {
     "passthrough": {
-      "psnr": 20.13,
-      "ssim": 0.9618,
-      "roi_psnr": 8.354,
-      "roi_l1": 76.3127,
-      "seam_grad": 1.6513,
-      "outside_max": 112.25,
-      "tL1": 61.004,
-      "fps": 659.4
+      "psnr": 24.3382,
+      "ssim": 0.9421,
+      "roi_psnr": 17.2698,
+      "roi_l1": 19.9493,
+      "seam_grad": 6.003,
+      "outside_max": 22.1667,
+      "tL1": 16.722,
+      "fps": 756.71
     },
     "opencv_telea": {
-      "psnr": 23.566,
-      "ssim": 0.977,
-      "roi_psnr": 18.2452,
-      "roi_l1": 19.384,
-      "seam_grad": 7.0972,
-      "outside_max": 112.25,
-      "tL1": 29.175,
-      "fps": 9.13
+      "psnr": 24.5122,
+      "ssim": 0.9302,
+      "roi_psnr": 17.437,
+      "roi_l1": 20.4542,
+      "seam_grad": 9.5668,
+      "outside_max": 22.1667,
+      "tL1": 23.289,
+      "fps": 1.29
     },
     "big_lama_1to1": {
-      "psnr": 23.6803,
-      "ssim": 0.9792,
-      "roi_psnr": 19.223,
-      "roi_l1": 16.3465,
-      "seam_grad": 5.0738,
-      "outside_max": 112.25,
-      "tL1": 24.23,
-      "fps": 0.65
+      "psnr": 25.5255,
+      "ssim": 0.9367,
+      "roi_psnr": 18.4835,
+      "roi_l1": 19.1068,
+      "seam_grad": 9.058,
+      "outside_max": 22.1667,
+      "tL1": 18.537,
+      "fps": 0.24
     }
   },
   "strip": "d:\\Genshin\\github_export\\LostMedia-UI-Restore\\assets\\benchmark_synthetic_strip.jpg"

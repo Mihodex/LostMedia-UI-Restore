@@ -7,7 +7,7 @@
 [![PyTorch CUDA](https://img.shields.io/badge/PyTorch-CUDA%20TF32-orange.svg)](https://pytorch.org/)
 [![Non-Profit Community](https://img.shields.io/badge/Community-Non--Profit%20Archival-teal.svg)](#about-the-community)
 
-> **中文简介**：面向**中文失传媒体（Chinese Lost Media）非盈利数字保存**的 **1:1 原分辨率视频去叠层/去 UI 复原框架与评测基准**。针对已停服/绝版客户端录屏、早期历史实机归档视频中普遍存在的半透明暗幕、顶部角标、交互选项药丸与右下角水印/UID，提供可复现的 `synthetic + paired` 双模式评测基准与单张消费级 8GB 显卡可运行的 1:1 复原管线，最终目标为社区沉淀一个 **`<1B` 参数的轻量时序视频修复模型或混合解决方案**。
+> **中文简介**：面向**中文失传媒体（Chinese Lost Media）非盈利数字保存**的 **1:1 原分辨率视频去叠层/去 UI 复原框架与评测基准**。通过游戏原生 UI 切换获取真实像素对齐的遮挡与无遮挡画面对，为研究半透明 UI 去除及背景保真重建提供可复现的非营利科研基准，最终目标为社区沉淀一个 **`<1B` 参数、单张 8GB 显卡可跑的轻量时序视频修复模型或混合解决方案**。
 
 ---
 
@@ -40,7 +40,22 @@ We provide a zero-bloat dual-mode benchmark supporting both:
 - **`--mode synthetic`**: Deterministic synthetic archival overlays (semi-transparent bottom scrim `α ≤ 0.52`, opaque top-left icons, opaque right-side choice pills, bottom-right UID) with fixed random seed (`2026`) so anyone can reproduce baseline numbers immediately.
 - **`--mode paired`**: Real pixel-aligned ground-truth evaluation for `(UI-ON, UI-OFF)` toggle captures (upcoming community dataset release under non-profit research-only licensing).
 
-### Measured Baseline Results (1920×1080, `n=4` real archival scenes, RTX 4060 8GB)
+### 1. Real Paired Ground-Truth Benchmark (`--mode paired`, `data/paired_sample/`, `n=6` real 1920×1080 UI-ON/UI-OFF toggle pairs, RTX 4060 8GB)
+
+Using native UI-toggle captures (`bg_align_l1 = 1.00–2.25/255`), we directly measure real semi-transparent scrim + opaque choice-pill + icon removal against pixel-aligned ground truth (`data/paired_sample/manifest.json`):
+
+| Method | PSNR↑ (dB) | SSIM↑ | ROI-PSNR↑ (dB) | ROI-L1↓ | Seam-Grad↓ | Outside-Max↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| Passthrough (UI-ON) | 24.34 | 0.9421 | 17.27 | 19.95 | 6.00 | 22.17 |
+| OpenCV Telea | 24.51 | 0.9302 | 17.44 | 20.45 | 9.57 | 22.17 |
+| **Big-LaMa 1:1 (Single-Frame)** | **25.53** | **0.9367** | **18.48** | **19.11** | **9.06** | **22.17** |
+
+> **Key Scientific Finding**: On real UI-toggle ground truth, single-frame 1:1 Big-LaMa gains only `+1.21 dB` in `ROI-PSNR` while *increasing* boundary gradient jump (`Seam-Grad: 6.00 → 9.06`) and slightly degrading full-frame `SSIM` (`0.9421 → 0.9367`) because generic neural inpainting destroys fine background textures under semi-transparent dialogue scrims instead of analytically separating alpha!
+
+#### 4-Panel Real Ground-Truth Proof (`UI-ON | UI-OFF (GT) | 3× AbsDiff | Big-LaMa 1:1` + 1:1 Zoom)
+![Real Paired 4-Panel Benchmark](assets/benchmark_paired_4panel.jpg)
+
+### 2. Deterministic Synthetic Benchmark (`--mode synthetic`, `n=4` 1920×1080 scenes, `seed=2026`)
 
 | Method | PSNR↑ (dB) | SSIM↑ | ROI-PSNR↑ (dB) | ROI-L1↓ | Seam-Grad↓ | tL1↓ | Outside-Max↓* | Speed |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -49,9 +64,6 @@ We provide a zero-bloat dual-mode benchmark supporting both:
 | **Big-LaMa 1:1 (Single-Frame)** | **23.68** | **0.9792** | **19.22** | **16.35** | **5.07** | **24.23** | **112.25** | **0.65 fps** *(5.5–13.2 fps w/ fixed-shape cache)* |
 
 *\*Note on `Outside-Max = 112.25`*: Pure opaque-mask inpainting does **not** remove the semi-transparent bottom dark scrim outside the opaque UI mask—quantitatively demonstrating why combining **analytical inverse-alpha unblending (`r4_bar.py`)** with **temporally coherent opaque inpainting** is essential.
-
-### Visual Comparison (Synthetic Choice-Pill ROI, 1:1 Crop)
-![Synthetic Benchmark Strip](assets/benchmark_synthetic_strip.jpg)
 
 ### Real-World 1:1 Archival Restoration Proofs
 ![1:1 Archival UI Removal](assets/demo_1to1_ui_removal.png)
