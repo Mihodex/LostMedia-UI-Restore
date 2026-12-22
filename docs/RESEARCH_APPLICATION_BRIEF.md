@@ -9,7 +9,7 @@
 
 **Project Name**: LostMedia-UI-Restore — Open Benchmark & `<1B` Lightweight Temporal Restoration for Chinese Lost Media Archival Video  
 **Organization / Affiliation**: Volunteer Member, Chinese Lost Media Wiki (Non-Profit Community Digital Preservation Group)  
-**Repository**: `<YOUR_GITHUB_URL>`
+**Repository**: https://github.com/Mihodex/LostMedia-UI-Restore
 
 **1. Public-Interest Mission & Problem**  
 As volunteer members of the Chinese Lost Media Wiki community, we work on preserving historical Chinese online-client recordings, defunct event sequences, and unrecoverable screen-captured archives. Many surviving archival recordings are degraded by burned-in player HUDs, semi-transparent dialogue scrims, interactive overlays, and user IDs. Restoring these recordings cleanly at native 1080p—without blurring native subtitles or hallucinating false details—is a practical computer vision problem directly serving non-profit cultural preservation.
