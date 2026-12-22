@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+
+# Large media & model weights (never commit to GitHub)
+*.mkv
+*.mp4
+*.mov
+*.wav
+*.flac
+*.f32
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.npy
+*.npz
+
+# Local scratch & logs
+out_*/
+logs/
+*.log
+.DS_Store
+Thumbs.db
