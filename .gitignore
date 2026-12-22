@@ -13,7 +13,9 @@ venv/
 *.flac
 *.f32
 *.pt
-*.pth
+!weights/pilot_temporal_unet_1.1M.pt
+*.pt
+!weights/pilot_temporal_unet_1.1M.pth
 *.onnx
 *.ckpt
 *.npy

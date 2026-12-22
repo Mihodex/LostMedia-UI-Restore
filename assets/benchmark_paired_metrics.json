@@ -10,8 +10,7 @@
       "roi_l1": 19.9493,
       "seam_grad": 6.003,
       "outside_max": 22.1667,
-      "tL1": 16.722,
-      "fps": 756.71
+      "fps": 841.13
     },
     "opencv_telea": {
       "psnr": 24.5122,
@@ -20,8 +19,16 @@
       "roi_l1": 20.4542,
       "seam_grad": 9.5668,
       "outside_max": 22.1667,
-      "tL1": 23.289,
-      "fps": 1.29
+      "fps": 2.06
+    },
+    "ours_pilot_1.1M": {
+      "psnr": 23.5968,
+      "ssim": 0.8991,
+      "roi_psnr": 16.5148,
+      "roi_l1": 27.5593,
+      "seam_grad": 25.3592,
+      "outside_max": 22.1667,
+      "fps": 1.8
     },
     "big_lama_1to1": {
       "psnr": 25.5255,
@@ -30,9 +37,16 @@
       "roi_l1": 19.1068,
       "seam_grad": 9.058,
       "outside_max": 22.1667,
-      "tL1": 18.537,
-      "fps": 0.24
+      "fps": 0.41
+    },
+    "ours_hybrid_unblend_lama": {
+      "psnr": 24.6393,
+      "ssim": 0.928,
+      "roi_psnr": 18.9297,
+      "roi_l1": 17.6038,
+      "seam_grad": 14.0133,
+      "outside_max": 211.0,
+      "fps": 0.43
     }
-  },
-  "strip": "d:\\Genshin\\github_export\\LostMedia-UI-Restore\\assets\\benchmark_synthetic_strip.jpg"
+  }
 }
