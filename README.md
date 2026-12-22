@@ -22,7 +22,7 @@ We are a non-profit volunteer archival group (**Chinese Lost Media Wiki**) opera
 
 | Item | Concrete Need / Deliverable |
 |---|---|
-| **Requested Support** | Research API credits (automated failure-mode diagnosis, per-shot routing, perceptual QA) and/or sponsored GPU runs (~100–300 A100/H100 GPU-hours) for training a `<1B` temporal restoration model |
+| **Requested Support** | Research API credits (automated failure-mode diagnosis, per-shot routing, perceptual QA) and/or sponsored GPU runs (~250 A100/H100 GPU-hours: **~140h** `<1B` temporal model training + **~80h** alpha-matte & flow ablations + **~30h** full-episode evaluation) |
 | **Current 8GB Bottleneck** | Cannot train multi-frame optical-flow + diffusion/transformer architectures (`>50M` params) at 1080p on 8GB VRAM; forced into single-frame 1:1 Big-LaMa or tiny `1.11M` patch CNN |
 | **Day 30 Milestone** | Expand `Pilot Benchmark v0.1` (`n=6` in repo, 47 extracted) → **50+ diverse paired `(UI-ON, UI-OFF)` 1080p video sequences** under non-profit research license |
 | **Day 60 Milestone** | Train & open-source **v0.2 Hybrid Model (`50M–300M` params, `<1B`)**: learned spatial alpha-matte branch + optical-flow-warped temporal propagation |
@@ -62,7 +62,7 @@ flowchart LR
 | Big-LaMa 1:1 (Single-Frame) | ~51M | **25.53** | 0.9367 | 18.48 | 19.11 | 9.06 | 22.17 | 0.41 |
 | **Ours-Hybrid (Unblend + Tight 1:1 LaMa)** | **~51M** | 24.64 | 0.9280 | **18.93** | **17.60** | 14.01 | 211.0* | 0.43 |
 
-*\*Key Ablation Finding*: `Ours-Hybrid` achieves the **best occluded-region fidelity (`ROI-PSNR 18.93 dB`, `ROI-L1 17.60`)**, proving that decoupling semi-transparent unblending from tight opaque inpainting works—while its `Outside-Max = 211.0` quantitatively exposes why a **hardcoded fixed scrim curve** over-brightens non-scrim pixels and must be replaced by a **learned spatial alpha predictor**.
+*\*Key Ablation Finding*: `Ours-Hybrid` achieves the **best occluded-region fidelity (`ROI-PSNR 18.93 dB`, `ROI-L1 17.60`)**, suggesting that decoupling semi-transparent unblending from tight opaque inpainting is effective on this pilot set—while its `Outside-Max = 211.0` quantitatively highlights why a **hardcoded fixed scrim curve** over-brightens non-scrim pixels and should be replaced by a **learned spatial alpha predictor**.
 
 ### 2. Deterministic Synthetic Benchmark (`--mode synthetic`, `n=4` 1920×1080 scenes, `seed=2026`)
 
@@ -80,8 +80,8 @@ We include our own self-trained **`1.11M`-parameter (`4.4 MB`) 3-Frame Temporal 
 - **Design**: Takes 12 channels `(cur_masked_RGB, cur_mask, prev_RGB, prev_mask, next_RGB, next_mask)` and predicts occlusion-gated softmax fusion weights across `(generated_RGB, prev_RGB, next_RGB)`. Runs **4.4× faster** than uncached Big-LaMa (`1.80 fps` vs `0.41 fps`).
 - **4 Concrete Improvement Directions (v0.1 `1.11M` → v0.2 `<1B`)**:
   1. **Explicit Optical-Flow Feature Warping**: Pilot v0.1 concatenates unaligned `t-1 / t / t+1` frames, causing blur on camera pans (`>15px/frame`). Adding lightweight RAFT/SpyNet flow warping into the temporal fusion head directly fixes dynamic-background ghosting.
-  2. **Learned Spatial Alpha-Matte Head (`I = (1-α)B + αF`)**: Replaces our fixed bottom-scrim curve with a per-pixel `(α, F)` prediction head trained on our real paired `(UI-ON, UI-OFF)` captures—eliminating `Outside-Max` over-brightening and preserving 100% of stonework/cloth texture under semi-transparent UI.
-  3. **Scale Capacity (`1.11M → 50M–300M`, strictly `<1B`) with Perceptual + Gradient Loss**: Pilot v0.1's `Seam-Grad = 25.36` stems from pure L1 training on tiny `192×96` synthetic patches. Scaling to a multi-scale Fourier/Transformer bottleneck (`<1B`) with adversarial/LPIPS + boundary-gradient loss eliminates patch seams.
+  2. **Learned Spatial Alpha-Matte Head (`I = (1-α)B + αF`)**: Replaces our fixed bottom-scrim curve with a per-pixel `(α, F)` prediction head trained on our real paired `(UI-ON, UI-OFF)` captures—targeting `Outside-Max` over-brightening and aiming to preserve fine stonework/cloth texture under semi-transparent UI.
+  3. **Scale Capacity (`1.11M → 50M–300M`, strictly `<1B`) with Perceptual + Gradient Loss**: Pilot v0.1's `Seam-Grad = 25.36` stems from pure L1 training on tiny `192×96` synthetic patches. Scaling to a multi-scale Fourier/Transformer bottleneck (`<1B`) with adversarial/LPIPS + boundary-gradient loss targets substantial reduction in patch seams.
   4. **Multimodal/Reasoning Per-Shot Router & Perceptual QA**: Automatically routes each shot among *static borrow*, *analytical unblend*, *flow-guided temporal propagation*, or *editorial cut* when opaque occlusion exceeds 1s over moving foregrounds.
 
 ---
