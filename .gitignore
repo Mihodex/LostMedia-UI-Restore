@@ -7,6 +7,7 @@ venv/
 # Large media & model weights (never commit to GitHub)
 *.mkv
 *.mp4
+!data/unpaired_video_sample/*.mp4
 *.mov
 *.wav
 *.flac

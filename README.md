@@ -93,8 +93,8 @@ python -m src.benchmark --mode synthetic --inputs clean_0.png clean_1.png --lama
 # 2. Run paired ground-truth benchmark (UI-ON vs UI-OFF toggle captures)
 python -m src.benchmark --mode paired --inputs ./ui_on/*.png --gt-dir ./ui_off --lama-pt path/to/big-lama.pt --out-dir ./bench_paired
 
-# 3. Stage 0: Pre-scan raw 1080p capture for UI/choice intervals & ±12f fade-in boundaries
-python -m src.scan_ui --episode SAMPLE --sources raw_capture.mkv --out-dir ./out_scan
+# 3. Stage 0: Pre-scan real unpaired dynamic story clips (included in data/unpaired_video_sample/)
+python -m src.scan_ui --episode SAMPLE --sources data/unpaired_video_sample/sample_story_01_12s.mp4 data/unpaired_video_sample/sample_story_02_12s.mp4 --out-dir ./out_scan
 
 # 4. Stage 2: Verify UI residue & optical-flow continuity
 python -m src.verify_ui restored_output.mp4 --mode clip --allow-no-flow
